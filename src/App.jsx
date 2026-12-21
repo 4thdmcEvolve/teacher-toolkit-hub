@@ -15,7 +15,7 @@ const TOOLS = [
     name: "Teacher Burnout Audit",
     description: "10 honest questions. A real picture of where you are and what to do about it.",
     cta: "Take the Audit",
-    url: "https://burnout-audit.vercel.app/",
+    url: "https://burnoutaudit.4thdmc.space/",
     free: true,
   },
   {
@@ -24,7 +24,7 @@ const TOOLS = [
     name: "Assignment Grader",
     description: "Paste student work, set your rubric, get grades and feedback in four styles.",
     cta: "Grade Work",
-    url: "https://assignmentgrader-nu.vercel.app/",
+    url: "https://assigngrader.4thdmc.space/",
   },
   {
     id: "diff",
@@ -32,7 +32,7 @@ const TOOLS = [
     name: "Differentiation Helper",
     description: "Modify any lesson for below-level, above-level, ELL, and IEP — all in one click.",
     cta: "Differentiate",
-    url: "https://differentiation-helper.vercel.app/",
+    url: "https://diffhelp.4thdmc.space/",
   },
   {
     id: "subplan",
@@ -40,7 +40,7 @@ const TOOLS = [
     name: "Sub Plan Generator",
     description: "A complete substitute teacher plan in under 60 seconds. Schedule, instructions, classroom tips, and a note template — done.",
     cta: "Build a Sub Plan",
-    url: "https://sub-plan-generator.vercel.app/",
+    url: "https://subplangen.4thdmc.space/",
   },
   {
     id: "reportcard",
@@ -48,7 +48,7 @@ const TOOLS = [
     name: "Report Card Comment Writer",
     description: "Generate three unique, ready-to-use report card comments per student in seconds. Choose tone, length, and pronouns.",
     cta: "Write Comments",
-    url: "https://report-card-comment-writer.vercel.app/",
+    url: "https://reportcardwriter.4thdmc.space/",
   },
 ];
 
