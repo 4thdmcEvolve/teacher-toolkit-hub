@@ -1,12 +1,18 @@
-import React, { useState } from "react";
-import ReactDOM from "react-dom/client";
+import React, { useEffect, useRef, useState } from "react";
 
 const NAVY = "#1B3A6B";
 const NAVY_DEEP = "#0d1f3c";
 const NAVY_DARKER = "#08111e";
 const GOLD = "#C9A84C";
 const GOLD_LIGHT = "#e2c068";
-const SUBSCRIBE_URL = "https://brrteachingsubscribe.lovable.app/";
+const SUBSCRIBE_URL = "https://brrteachingsubscribe.lovable.app/"; // $19.99 Original Tools plan
+
+// $29.99 All Tools plan. Paste the PayPal plan ID (starts with "P-") between the
+// quotes and the PayPal button appears. While it is empty, the card offers email.
+const ALL_TOOLS_PLAN_ID = "";
+// Public PayPal client ID, the same one the $19.99 page uses. Not a secret.
+const PAYPAL_CLIENT_ID = "BAA4yImmLwtu9gBZTmrkoqKDLzmtFDrNKQhOLjXpaS6SOBvSaDPB6cOigBrWZ5GH-95iW1lrxAgzKxE1SY";
+const ALL_TOOLS_EMAIL = "mailto:brandon@4thdmc.com?subject=Teacher%20Toolkit%20All%20Tools%20plan";
 
 const TOOLS = [
   {
@@ -30,7 +36,7 @@ const TOOLS = [
     id: "diff",
     icon: "🎯",
     name: "Differentiation Helper",
-    description: "Modify any lesson for below-level, above-level, ELL, and IEP — all in one click.",
+    description: "Modify any lesson for below-level, above-level, ELL, and IEP, all in one click.",
     cta: "Differentiate",
     url: "https://diffhelp.4thdmc.space/",
   },
@@ -38,7 +44,7 @@ const TOOLS = [
     id: "subplan",
     icon: "📋",
     name: "Sub Plan Generator",
-    description: "A complete substitute teacher plan in under 60 seconds. Schedule, instructions, classroom tips, and a note template — done.",
+    description: "A complete substitute teacher plan in under 60 seconds. Schedule, instructions, classroom tips, and a note template. Done.",
     cta: "Build a Sub Plan",
     url: "https://subplangen.4thdmc.space/",
   },
@@ -78,6 +84,97 @@ const TOOLS = [
     personalCode: true,
   },
 ];
+
+function PayPalButton() {
+  const box = useRef(null);
+  const [state, setState] = useState("loading");
+  useEffect(() => {
+    const render = () => {
+      if (!box.current || box.current.childElementCount) return;
+      window.paypal.Buttons({
+        style: { shape: "rect", color: "gold", layout: "vertical", label: "subscribe" },
+        createSubscription: (data, actions) => actions.subscription.create({ plan_id: ALL_TOOLS_PLAN_ID }),
+        onApprove: () => setState("done"),
+        onError: () => setState("error"),
+      }).render(box.current).then(() => setState((v) => (v === "loading" ? "ready" : v)), () => setState("error"));
+    };
+    if (window.paypal) { render(); return; }
+    const tag = document.createElement("script");
+    tag.src = `https://www.paypal.com/sdk/js?client-id=${PAYPAL_CLIENT_ID}&vault=true&intent=subscription`;
+    tag.onload = render;
+    tag.onerror = () => setState("error");
+    document.body.appendChild(tag);
+  }, []);
+  return (
+    <div>
+      {state === "done" && (
+        <p style={{ color: "#5ecf8a", fontSize: 14, lineHeight: 1.6, margin: 0 }}>
+          You're subscribed. Thank you! Your access details and personal code will come by email.
+        </p>
+      )}
+      {state === "error" && (
+        <p style={{ fontSize: 14, lineHeight: 1.6, margin: "0 0 10px" }}>
+          PayPal did not load or finish. Refresh to try again, or <a href={ALL_TOOLS_EMAIL} style={{ color: GOLD }}>email Brandon</a>.
+        </p>
+      )}
+      <div ref={box} style={{ display: state === "done" ? "none" : "block", background: state === "ready" ? "#fff" : "transparent", borderRadius: 6, padding: state === "ready" ? 12 : 0 }} />
+    </div>
+  );
+}
+
+function Plans() {
+  const card = (featured) => ({
+    background: featured ? "rgba(201,168,76,0.08)" : "rgba(255,255,255,0.04)",
+    border: `1px solid ${featured ? GOLD : "rgba(255,255,255,0.15)"}`,
+    borderRadius: 4, padding: "32px 28px", display: "flex", flexDirection: "column",
+  });
+  const button = (featured) => ({
+    display: "block", textAlign: "center", textDecoration: "none", padding: "14px 18px", borderRadius: 2,
+    border: `1px solid ${GOLD}`, background: featured ? GOLD : "transparent", color: featured ? NAVY_DARKER : GOLD,
+    fontFamily: "'DM Mono', monospace", fontSize: 12, letterSpacing: 2, textTransform: "uppercase", fontWeight: 500,
+  });
+  const plans = [
+    {
+      name: "Original Tools", price: "$19.99",
+      items: ["Assignment Grader", "Differentiation Helper", "Sub Plan Generator", "Report Card Comment Writer"],
+      action: <a href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer" style={button(false)}>Get the original tools</a>,
+    },
+    {
+      name: "All Tools", price: "$29.99", featured: true,
+      items: ["Everything in Original Tools", "Lesson Plan Generator", "Activity Generator", "Assignment Generator", "10 generations a month in each of the three generators"],
+      action: ALL_TOOLS_PLAN_ID
+        ? <PayPalButton />
+        : <a href={ALL_TOOLS_EMAIL} style={button(true)}>Email to get all tools</a>,
+    },
+  ];
+  return (
+    <section id="plans" style={{ position: "relative", zIndex: 1, padding: "0 40px 60px", maxWidth: 1100, margin: "0 auto" }}>
+      <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900, lineHeight: 1.1, margin: "0 0 12px" }}>
+        Two plans. <em style={{ color: GOLD }}>Cancel anytime.</em>
+      </h2>
+      <p style={{ fontSize: 15, color: "rgba(255,255,255,0.65)", lineHeight: 1.7, margin: "0 0 28px" }}>
+        The Teacher Burnout Audit is free for everyone, no plan needed.
+      </p>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 18 }}>
+        {plans.map((p) => (
+          <div key={p.name} style={card(p.featured)}>
+            <h3 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 24, margin: "0 0 8px" }}>{p.name}</h3>
+            <div style={{ fontSize: 36, fontWeight: 700, color: GOLD, marginBottom: 18 }}>
+              {p.price}<span style={{ fontSize: 15, fontWeight: 400, color: "rgba(255,255,255,0.65)" }}> a month</span>
+            </div>
+            <ul style={{ margin: "0 0 26px", paddingLeft: 20, fontSize: 15, lineHeight: 1.9, color: "rgba(255,255,255,0.8)", flex: 1 }}>
+              {p.items.map((t) => <li key={t}>{t}</li>)}
+            </ul>
+            {p.action}
+          </div>
+        ))}
+      </div>
+      <p style={{ fontSize: 13, color: "rgba(255,255,255,0.55)", lineHeight: 1.7, margin: "18px 0 0" }}>
+        Billed monthly through PayPal. Canceling stops future charges, and you keep access through the month you paid for. No refunds for the current month.
+      </p>
+    </section>
+  );
+}
 
 function App() {
   const [hoveredCard, setHoveredCard] = useState(null);
@@ -172,16 +269,11 @@ function App() {
         color: "rgba(255,255,255,0.75)",
         lineHeight: 1.6,
       }}>
-        <strong style={{ color: GOLD }}>Just subscribed?</strong> Check your inbox for your toolkit password and your personal access code. The Lesson Plan, Activity and Assignment Generators use the personal code, with 10 generations a month in each. Don't see it? Check your spam folder — some email providers filter automated messages.{" "}
+        <strong style={{ color: GOLD }}>Just subscribed?</strong> Check your inbox for your access details. The Lesson Plan, Activity and Assignment Generators come with the All Tools plan and use a personal code. Don't see it? Check your spam folder. Some email providers filter automated messages.{" "}
         <span style={{ color: "rgba(255,255,255,0.45)" }}>
           Not subscribed yet?{" "}
-          <a
-            href={SUBSCRIBE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ color: GOLD, textDecoration: "underline", fontWeight: 600 }}
-          >
-            Get access here.
+          <a href="#plans" style={{ color: GOLD, textDecoration: "underline", fontWeight: 600 }}>
+            See the plans.
           </a>
         </span>
       </div>
@@ -233,7 +325,7 @@ function App() {
           fontWeight: 300,
           margin: 0,
         }}>
-          Eight tools, built by a teacher, ready when you are. One always free. Seven for subscribers. Pick what you need today.
+          Eight tools, built by a teacher, ready when you are. One is always free. Four come with the $19.99 plan, and all of them come with the $29.99 plan.
         </p>
       </section>
 
@@ -316,7 +408,7 @@ function App() {
                 {tool.description}
                 {tool.personalCode && (
                   <span style={{ display: "block", marginTop: 10, fontSize: 12, color: GOLD }}>
-                    Uses your personal access code · 10 a month
+                    All Tools plan · 10 a month
                   </span>
                 )}
               </p>
@@ -341,6 +433,8 @@ function App() {
           ))}
         </div>
       </section>
+
+      <Plans />
 
       {/* PHILOSOPHY BLOCK */}
       <section style={{
