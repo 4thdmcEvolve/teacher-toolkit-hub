@@ -50,32 +50,37 @@ const TOOLS = [
     cta: "Write Comments",
     url: "https://reportcardwriter.4thdmc.space/",
   },
-];
-
-const COMING_SOON = [
   {
     id: "lesson",
     icon: "📚",
     name: "Lesson Plan Generator",
-    teaser: "The most powerful tool in the toolkit. Full multi-stage AI verification across every subject and grade level. Complete lesson plans with objectives, warm-up, instruction, practice, and built-in differentiation — in under two minutes. Nothing else like it.",
+    description: "A complete lesson plan from objectives to exit ticket. Facts are checked by web search and math is solved two ways before it writes.",
+    cta: "Plan a Lesson",
+    url: "https://lessongen.4thdmc.space/",
+    personalCode: true,
   },
   {
     id: "activity",
     icon: "⚡",
     name: "Activity Generator",
-    teaser: "Not a worksheet generator. A full AI-verified activity builder that catches its own errors before you see them — factual claims cross-checked, math independently verified by two methods. Built for teachers who can't afford to hand students wrong content.",
+    description: "Paste a lesson and get a hands-on class activity built around it, with the facts and numbers checked first.",
+    cta: "Build an Activity",
+    url: "https://activitygen.4thdmc.space/",
+    personalCode: true,
   },
   {
     id: "assignment",
     icon: "🏗️",
     name: "Assignment Generator",
-    teaser: "Subject-aware, formatted, printable assignments built around your exact learning objectives. Separate answer key generated on demand. Built for the way teachers actually plan — not the way edtech companies think they do.",
+    description: "Worksheets, quizzes, rubrics, labs, essays and more. Nine assignment types, with answer keys for worksheets and quizzes.",
+    cta: "Create an Assignment",
+    url: "https://assigngen.4thdmc.space/",
+    personalCode: true,
   },
 ];
 
 function App() {
   const [hoveredCard, setHoveredCard] = useState(null);
-  const [hoveredSoon, setHoveredSoon] = useState(null);
 
   return (
     <div style={{
@@ -167,7 +172,7 @@ function App() {
         color: "rgba(255,255,255,0.75)",
         lineHeight: 1.6,
       }}>
-        <strong style={{ color: GOLD }}>Just subscribed?</strong> Check your inbox for the access password to each tool. Don't see it? Check your spam folder — some email providers filter automated messages.{" "}
+        <strong style={{ color: GOLD }}>Just subscribed?</strong> Check your inbox for your toolkit password and your personal access code. The Lesson Plan, Activity and Assignment Generators use the personal code, with 10 generations a month in each. Don't see it? Check your spam folder — some email providers filter automated messages.{" "}
         <span style={{ color: "rgba(255,255,255,0.45)" }}>
           Not subscribed yet?{" "}
           <a
@@ -228,7 +233,7 @@ function App() {
           fontWeight: 300,
           margin: 0,
         }}>
-          Five AI-powered tools, built by a teacher, ready when you are. One always free. Four for subscribers. Pick what you need today.
+          Eight tools, built by a teacher, ready when you are. One always free. Seven for subscribers. Pick what you need today.
         </p>
       </section>
 
@@ -309,6 +314,11 @@ function App() {
                 color: "rgba(255,255,255,0.55)", marginBottom: 24, fontWeight: 300,
               }}>
                 {tool.description}
+                {tool.personalCode && (
+                  <span style={{ display: "block", marginTop: 10, fontSize: 12, color: GOLD }}>
+                    Uses your personal access code · 10 a month
+                  </span>
+                )}
               </p>
 
               <div style={{
@@ -326,118 +336,6 @@ function App() {
                   transition: "transform 0.2s",
                   transform: hoveredCard === tool.id ? "translateX(4px)" : "translateX(0)",
                 }}>→</span>
-              </div>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      {/* COMING SOON SECTION */}
-      <section style={{
-        position: "relative",
-        zIndex: 1,
-        padding: "0 40px 80px",
-        maxWidth: 1100,
-        margin: "0 auto",
-      }}>
-        {/* Section header */}
-        <div style={{ marginBottom: 32 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
-            <div style={{ width: 32, height: 1, background: GOLD }} />
-            <div style={{
-              fontFamily: "'DM Mono', monospace", fontSize: 10,
-              letterSpacing: 4, color: GOLD, textTransform: "uppercase",
-            }}>
-              Coming Soon · Tier 2
-            </div>
-          </div>
-          <h2 style={{
-            fontFamily: "'Playfair Display', Georgia, serif",
-            fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 900,
-            lineHeight: 1.1, marginBottom: 12,
-          }}>
-            The next level is<br /><em style={{ color: GOLD }}>almost here.</em>
-          </h2>
-          <p style={{
-            fontSize: 15, color: "rgba(255,255,255,0.5)",
-            maxWidth: 560, lineHeight: 1.7, fontWeight: 300,
-          }}>
-            Three more tools are in development — the most powerful in the toolkit. Subscribe now and you'll be first in line when they launch.
-          </p>
-        </div>
-
-        <div style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-          gap: 18,
-        }}>
-          {COMING_SOON.map(tool => (
-            <a
-              key={tool.id}
-              href={SUBSCRIBE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onMouseEnter={() => setHoveredSoon(tool.id)}
-              onMouseLeave={() => setHoveredSoon(null)}
-              style={{
-                display: "block",
-                background: "rgba(255,255,255,0.02)",
-                border: `1px solid ${hoveredSoon === tool.id ? "rgba(201,168,76,0.4)" : "rgba(255,255,255,0.06)"}`,
-                borderRadius: 4,
-                padding: "32px 28px",
-                textDecoration: "none",
-                color: "inherit",
-                transition: "all 0.25s ease",
-                position: "relative",
-                overflow: "hidden",
-                transform: hoveredSoon === tool.id ? "translateY(-2px)" : "translateY(0)",
-              }}
-            >
-              {/* Dashed top border */}
-              <div style={{
-                position: "absolute", top: 0, left: 0, right: 0, height: 3,
-                background: `repeating-linear-gradient(90deg, ${GOLD} 0px, ${GOLD} 8px, transparent 8px, transparent 16px)`,
-                opacity: 0.4,
-              }} />
-
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16 }}>
-                <span style={{ fontSize: 32, opacity: 0.7 }}>{tool.icon}</span>
-                <span style={{
-                  background: "rgba(201,168,76,0.08)",
-                  border: "1px solid rgba(201,168,76,0.2)",
-                  color: "rgba(201,168,76,0.6)",
-                  fontSize: 9, fontWeight: 700, letterSpacing: 2,
-                  padding: "3px 8px", borderRadius: 2, textTransform: "uppercase",
-                }}>
-                  Coming Soon
-                </span>
-              </div>
-
-              <h3 style={{
-                fontFamily: "'Playfair Display', Georgia, serif",
-                fontSize: 22, fontWeight: 700, lineHeight: 1.2, marginBottom: 10,
-                color: hoveredSoon === tool.id ? GOLD : "rgba(255,255,255,0.7)",
-                transition: "color 0.25s",
-              }}>
-                {tool.name}
-              </h3>
-
-              <p style={{
-                fontSize: 13, lineHeight: 1.65,
-                color: "rgba(255,255,255,0.4)", marginBottom: 24, fontWeight: 300,
-              }}>
-                {tool.teaser}
-              </p>
-
-              <div style={{
-                display: "inline-flex", alignItems: "center", gap: 8,
-                color: hoveredSoon === tool.id ? GOLD : "rgba(201,168,76,0.5)",
-                fontFamily: "'DM Mono', monospace",
-                fontSize: 10, fontWeight: 500, letterSpacing: 3,
-                textTransform: "uppercase",
-                transition: "color 0.2s",
-              }}>
-                Subscribe to get early access →
               </div>
             </a>
           ))}
