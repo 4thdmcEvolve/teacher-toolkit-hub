@@ -5,14 +5,13 @@ const NAVY_DEEP = "#0d1f3c";
 const NAVY_DARKER = "#08111e";
 const GOLD = "#C9A84C";
 const GOLD_LIGHT = "#e2c068";
-const SUBSCRIBE_URL = "https://brrteachingsubscribe.lovable.app/"; // $19.99 Original Tools plan
-
-// $29.99 All Tools plan. Paste the PayPal plan ID (starts with "P-") between the
-// quotes and the PayPal button appears. While it is empty, the card offers email.
-const ALL_TOOLS_PLAN_ID = "P-3C5861339H651031MNMU3EDY";
-// Public PayPal client ID, the same one the $19.99 page uses. Not a secret.
+// PayPal subscription plans. To change a price, make a new plan in PayPal and
+// paste its ID (starts with "P-") here.
+const ORIGINAL_PLAN_ID = "P-5GS15544HT0201922NIJDF3Q"; // $19.99 a month
+const ALL_TOOLS_PLAN_ID = "P-3C5861339H651031MNMU3EDY"; // $29.99 a month
+// Public PayPal client ID. Not a secret.
 const PAYPAL_CLIENT_ID = "BAA4yImmLwtu9gBZTmrkoqKDLzmtFDrNKQhOLjXpaS6SOBvSaDPB6cOigBrWZ5GH-95iW1lrxAgzKxE1SY";
-const ALL_TOOLS_EMAIL = "mailto:brandon@4thdmc.com?subject=Teacher%20Toolkit%20All%20Tools%20plan";
+const HELP_EMAIL = "mailto:brandon@4thdmc.com?subject=Teacher%20Toolkit%20sign-up";
 
 const TOOLS = [
   {
@@ -85,36 +84,48 @@ const TOOLS = [
   },
 ];
 
-function PayPalButton() {
+// Load PayPal once and share it between both buttons.
+let paypalReady;
+function loadPayPal() {
+  if (!paypalReady) {
+    paypalReady = new Promise((resolve, reject) => {
+      const tag = document.createElement("script");
+      tag.src = `https://www.paypal.com/sdk/js?client-id=${PAYPAL_CLIENT_ID}&vault=true&intent=subscription`;
+      tag.onload = () => (window.paypal ? resolve(window.paypal) : reject(new Error("PayPal missing")));
+      tag.onerror = reject;
+      document.body.appendChild(tag);
+    });
+  }
+  return paypalReady;
+}
+
+function PayPalButton({ planId, doneText }) {
   const box = useRef(null);
   const [state, setState] = useState("loading");
   useEffect(() => {
-    const render = () => {
-      if (!box.current || box.current.childElementCount) return;
-      window.paypal.Buttons({
-        style: { shape: "rect", color: "gold", layout: "vertical", label: "subscribe" },
-        createSubscription: (data, actions) => actions.subscription.create({ plan_id: ALL_TOOLS_PLAN_ID }),
-        onApprove: () => setState("done"),
-        onError: () => setState("error"),
-      }).render(box.current).then(() => setState((v) => (v === "loading" ? "ready" : v)), () => setState("error"));
-    };
-    if (window.paypal) { render(); return; }
-    const tag = document.createElement("script");
-    tag.src = `https://www.paypal.com/sdk/js?client-id=${PAYPAL_CLIENT_ID}&vault=true&intent=subscription`;
-    tag.onload = render;
-    tag.onerror = () => setState("error");
-    document.body.appendChild(tag);
-  }, []);
+    loadPayPal()
+      .then((paypal) => {
+        if (!box.current || box.current.childElementCount) return null;
+        return paypal.Buttons({
+          style: { shape: "rect", color: "gold", layout: "vertical", label: "subscribe" },
+          createSubscription: (data, actions) => actions.subscription.create({ plan_id: planId }),
+          onApprove: () => setState("done"),
+          onError: () => setState("error"),
+        }).render(box.current);
+      })
+      .then(() => setState((v) => (v === "loading" ? "ready" : v)))
+      .catch(() => setState("error"));
+  }, [planId]);
   return (
     <div>
       {state === "done" && (
         <p style={{ color: "#5ecf8a", fontSize: 14, lineHeight: 1.6, margin: 0 }}>
-          You're subscribed. Thank you! Your access details and personal code will come by email.
+          You're subscribed. Thank you! {doneText}
         </p>
       )}
       {state === "error" && (
         <p style={{ fontSize: 14, lineHeight: 1.6, margin: "0 0 10px" }}>
-          PayPal did not load or finish. Refresh to try again, or <a href={ALL_TOOLS_EMAIL} style={{ color: GOLD }}>email Brandon</a>.
+          PayPal did not load or finish. Refresh to try again, or <a href={HELP_EMAIL} style={{ color: GOLD }}>email Brandon</a>.
         </p>
       )}
       <div ref={box} style={{ display: state === "done" ? "none" : "block", background: state === "ready" ? "#fff" : "transparent", borderRadius: 6, padding: state === "ready" ? 12 : 0 }} />
@@ -123,28 +134,26 @@ function PayPalButton() {
 }
 
 function Plans() {
+  // Links from other pages end in #plans. The section does not exist yet when the
+  // browser first looks for it, so scroll once it is on the page.
+  useEffect(() => {
+    if (window.location.hash === "#plans") document.getElementById("plans")?.scrollIntoView();
+  }, []);
   const card = (featured) => ({
     background: featured ? "rgba(201,168,76,0.08)" : "rgba(255,255,255,0.04)",
     border: `1px solid ${featured ? GOLD : "rgba(255,255,255,0.15)"}`,
     borderRadius: 4, padding: "32px 28px", display: "flex", flexDirection: "column",
   });
-  const button = (featured) => ({
-    display: "block", textAlign: "center", textDecoration: "none", padding: "14px 18px", borderRadius: 2,
-    border: `1px solid ${GOLD}`, background: featured ? GOLD : "transparent", color: featured ? NAVY_DARKER : GOLD,
-    fontFamily: "'DM Mono', monospace", fontSize: 12, letterSpacing: 2, textTransform: "uppercase", fontWeight: 500,
-  });
   const plans = [
     {
       name: "Original Tools", price: "$19.99",
       items: ["Assignment Grader", "Differentiation Helper", "Sub Plan Generator", "Report Card Comment Writer"],
-      action: <a href={SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer" style={button(false)}>Get the original tools</a>,
+      planId: ORIGINAL_PLAN_ID, doneText: "Your access details will come by email.",
     },
     {
       name: "All Tools", price: "$29.99", featured: true,
       items: ["Everything in Original Tools", "Lesson Plan Generator", "Activity Generator", "Assignment Generator", "10 generations a month in each of the three generators"],
-      action: ALL_TOOLS_PLAN_ID
-        ? <PayPalButton />
-        : <a href={ALL_TOOLS_EMAIL} style={button(true)}>Email to get all tools</a>,
+      planId: ALL_TOOLS_PLAN_ID, doneText: "Your access details and personal code will come by email.",
     },
   ];
   return (
@@ -165,7 +174,7 @@ function Plans() {
             <ul style={{ margin: "0 0 26px", paddingLeft: 20, fontSize: 15, lineHeight: 1.9, color: "rgba(255,255,255,0.8)", flex: 1 }}>
               {p.items.map((t) => <li key={t}>{t}</li>)}
             </ul>
-            {p.action}
+            <PayPalButton planId={p.planId} doneText={p.doneText} />
           </div>
         ))}
       </div>
