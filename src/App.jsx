@@ -9,7 +9,7 @@ const SUBSCRIBE_URL = "https://brrteachingsubscribe.lovable.app/"; // $19.99 Ori
 
 // $29.99 All Tools plan. Paste the PayPal plan ID (starts with "P-") between the
 // quotes and the PayPal button appears. While it is empty, the card offers email.
-const ALL_TOOLS_PLAN_ID = "";
+const ALL_TOOLS_PLAN_ID = "P-3C5861339H651031MNMU3EDY";
 // Public PayPal client ID, the same one the $19.99 page uses. Not a secret.
 const PAYPAL_CLIENT_ID = "BAA4yImmLwtu9gBZTmrkoqKDLzmtFDrNKQhOLjXpaS6SOBvSaDPB6cOigBrWZ5GH-95iW1lrxAgzKxE1SY";
 const ALL_TOOLS_EMAIL = "mailto:brandon@4thdmc.com?subject=Teacher%20Toolkit%20All%20Tools%20plan";
