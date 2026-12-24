@@ -51,7 +51,7 @@ const TOOLS = [
     id: "reportcard",
     icon: "📝",
     name: "Report Card Comment Writer",
-    description: "Generate three unique, ready-to-use report card comments per student in seconds. Choose tone, length, and pronouns.",
+    description: "Generate two unique, ready-to-use report card comments per student in seconds. Choose tone and length.",
     cta: "Write Comments",
     url: "https://reportcardwriter.4thdmc.space/",
   },
