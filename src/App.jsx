@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { track } from "./track.js";
 
 const NAVY = "#1B3A6B";
 const NAVY_DEEP = "#0d1f3c";
@@ -99,7 +100,7 @@ function loadPayPal() {
   return paypalReady;
 }
 
-function PayPalButton({ planId, doneText }) {
+function PayPalButton({ planId, planName, doneText }) {
   const box = useRef(null);
   const [state, setState] = useState("loading");
   useEffect(() => {
@@ -109,13 +110,14 @@ function PayPalButton({ planId, doneText }) {
         return paypal.Buttons({
           style: { shape: "rect", color: "gold", layout: "vertical", label: "subscribe" },
           createSubscription: (data, actions) => actions.subscription.create({ plan_id: planId }),
-          onApprove: () => setState("done"),
+          onClick: () => track("plan_click", { plan: planName }),
+          onApprove: () => { setState("done"); track("plan_subscribed", { plan: planName }); },
           onError: () => setState("error"),
         }).render(box.current);
       })
       .then(() => setState((v) => (v === "loading" ? "ready" : v)))
       .catch(() => setState("error"));
-  }, [planId]);
+  }, [planId, planName]);
   return (
     <div>
       {state === "done" && (
@@ -174,7 +176,7 @@ function Plans() {
             <ul style={{ margin: "0 0 26px", paddingLeft: 20, fontSize: 15, lineHeight: 1.9, color: "rgba(255,255,255,0.8)", flex: 1 }}>
               {p.items.map((t) => <li key={t}>{t}</li>)}
             </ul>
-            <PayPalButton planId={p.planId} doneText={p.doneText} />
+            <PayPalButton planId={p.planId} planName={p.name} doneText={p.doneText} />
           </div>
         ))}
       </div>
@@ -357,6 +359,7 @@ function App() {
               href={tool.url}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => track("tool_click", { tool: tool.name })}
               onMouseEnter={() => setHoveredCard(tool.id)}
               onMouseLeave={() => setHoveredCard(null)}
               style={{
@@ -506,6 +509,7 @@ function App() {
             {[
               { label: "brrteaching.com", href: "https://brrteaching.com" },
               { label: "4thdmc.com", href: "https://4thdmc.com" },
+              { label: "Privacy", href: "https://brrteaching.com/privacy-policy/" },
               { label: "Support", href: "mailto:brandon@4thdmc.com" },
             ].map((link, i) => (
               <span key={i}>
