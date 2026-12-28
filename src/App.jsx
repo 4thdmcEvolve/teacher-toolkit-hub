@@ -151,12 +151,12 @@ function Plans() {
     {
       name: "Original Tools", price: "$19.99",
       items: ["Assignment Grader", "Differentiation Helper", "Sub Plan Generator", "Report Card Comment Writer"],
-      planId: ORIGINAL_PLAN_ID, doneText: "Your access details will come by email.",
+      planId: ORIGINAL_PLAN_ID, doneText: "Your access details will come by email. Look for \"Welcome Teacher! You are In!\" and check your spam folder if you don't see it in a few minutes.",
     },
     {
       name: "All Tools", price: "$29.99", featured: true,
       items: ["Everything in Original Tools", "Lesson Plan Generator", "Activity Generator", "Assignment Generator", "10 generations a month in each of the three generators"],
-      planId: ALL_TOOLS_PLAN_ID, doneText: "Your access details and personal code will come by email.",
+      planId: ALL_TOOLS_PLAN_ID, doneText: "Your access details will come by email. Look for \"Welcome Teacher! You are In!\" and check your spam folder if you don't see it in a few minutes. Your personal code comes in a separate email from Brandon.",
     },
   ];
   return (
