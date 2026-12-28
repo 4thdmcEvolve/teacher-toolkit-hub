@@ -16,6 +16,7 @@
     { "source": "/watch/loom-7", "destination": "/", "permanent": false },
     { "source": "/watch/loom-8", "destination": "/", "permanent": false },
     { "source": "/watch/loom-9", "destination": "/", "permanent": false },
-    { "source": "/watch/loom-10", "destination": "/", "permanent": false }
+    { "source": "/watch/loom-10", "destination": "/", "permanent": false },
+    { "source": "/watch/come-back", "destination": "/#plans", "permanent": false }
   ]
 }
