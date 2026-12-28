@@ -13,6 +13,9 @@
     { "source": "/watch/loom-4", "destination": "/", "permanent": false },
     { "source": "/watch/loom-5", "destination": "/", "permanent": false },
     { "source": "/watch/loom-6", "destination": "/", "permanent": false },
-    { "source": "/watch/loom-7", "destination": "/", "permanent": false }
+    { "source": "/watch/loom-7", "destination": "/", "permanent": false },
+    { "source": "/watch/loom-8", "destination": "/", "permanent": false },
+    { "source": "/watch/loom-9", "destination": "/", "permanent": false },
+    { "source": "/watch/loom-10", "destination": "/", "permanent": false }
   ]
 }
