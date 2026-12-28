@@ -10,8 +10,9 @@ const GOLD_LIGHT = "#e2c068";
 // paste its ID (starts with "P-") here.
 const ORIGINAL_PLAN_ID = "P-5GS15544HT0201922NIJDF3Q"; // $19.99 a month
 const ALL_TOOLS_PLAN_ID = "P-3C5861339H651031MNMU3EDY"; // $29.99 a month
-// Public PayPal client ID. Not a secret.
-const PAYPAL_CLIENT_ID = "BAA4yImmLwtu9gBZTmrkoqKDLzmtFDrNKQhOLjXpaS6SOBvSaDPB6cOigBrWZ5GH-95iW1lrxAgzKxE1SY";
+// Public PayPal client ID. Not a secret. It must be the "Teacher Toolkit Sub Zap" app:
+// Zapier only hears about sign-ups made through that app, and it sends them to Brevo.
+const PAYPAL_CLIENT_ID = "ASSNYJ-_8bl9XCcGxM-BBiAeBXDdsxqsQn8LKgmhZ216tPKIzRGwOa_92mMtYiRBjavhIj0h6-UTSpSE";
 const HELP_EMAIL = "mailto:brandon@4thdmc.com?subject=Teacher%20Toolkit%20sign-up";
 
 const TOOLS = [
