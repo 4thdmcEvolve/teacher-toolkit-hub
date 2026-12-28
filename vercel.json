@@ -1,0 +1,11 @@
+{
+  "redirects": [
+    { "source": "/watch/grader", "destination": "https://drive.google.com/file/d/1BNYw6bV7UrgJdBMe_RG9sP7My85H-4Tt/view", "permanent": false },
+    { "source": "/watch/ai-teachers", "destination": "https://drive.google.com/file/d/1Ddijx2sLXbS5FU9OxPBubKdZTIRThMPm/view", "permanent": false },
+    { "source": "/watch/sub-plan", "destination": "https://drive.google.com/file/d/106ZhHQ52fOme5V32vNlDFhYiOAUr6H0h/view", "permanent": false },
+    { "source": "/watch/differentiation", "destination": "https://drive.google.com/file/d/1rHA-qxgvzmNU10FhPx5pTSRfwaS6GU_r/view", "permanent": false },
+    { "source": "/watch/report-card", "destination": "https://drive.google.com/file/d/1ACud6bzGBN9Xmu5-HCppDxy46YveaT7U/view", "permanent": false },
+    { "source": "/watch/welcome", "destination": "/", "permanent": false },
+    { "source": "/watch/lesson-plan", "destination": "/", "permanent": false }
+  ]
+}
