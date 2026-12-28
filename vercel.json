@@ -5,7 +5,14 @@
     { "source": "/watch/sub-plan", "destination": "https://drive.google.com/file/d/106ZhHQ52fOme5V32vNlDFhYiOAUr6H0h/view", "permanent": false },
     { "source": "/watch/differentiation", "destination": "https://drive.google.com/file/d/1rHA-qxgvzmNU10FhPx5pTSRfwaS6GU_r/view", "permanent": false },
     { "source": "/watch/report-card", "destination": "https://drive.google.com/file/d/1ACud6bzGBN9Xmu5-HCppDxy46YveaT7U/view", "permanent": false },
-    { "source": "/watch/welcome", "destination": "/", "permanent": false },
-    { "source": "/watch/lesson-plan", "destination": "/", "permanent": false }
+    { "source": "/watch/welcome", "destination": "https://drive.google.com/file/d/1R308XqJ2i8W1m3FVvE7eHqxD7VKlU_jZ/view", "permanent": false },
+    { "source": "/watch/lesson-plan", "destination": "/", "permanent": false },
+    { "source": "/watch/loom-1", "destination": "/", "permanent": false },
+    { "source": "/watch/loom-2", "destination": "/", "permanent": false },
+    { "source": "/watch/loom-3", "destination": "/", "permanent": false },
+    { "source": "/watch/loom-4", "destination": "/", "permanent": false },
+    { "source": "/watch/loom-5", "destination": "/", "permanent": false },
+    { "source": "/watch/loom-6", "destination": "/", "permanent": false },
+    { "source": "/watch/loom-7", "destination": "/", "permanent": false }
   ]
 }
