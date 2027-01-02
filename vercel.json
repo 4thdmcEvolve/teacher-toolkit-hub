@@ -18,5 +18,17 @@
     { "source": "/watch/loom-9", "destination": "/", "permanent": false },
     { "source": "/watch/loom-10", "destination": "/", "permanent": false },
     { "source": "/watch/come-back", "destination": "https://drive.google.com/file/d/1HPqrlIRLM8CGSabFLUv7m6I39AOCGR_V/view", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "object-src 'none'; base-uri 'self'; frame-ancestors 'none'" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    }
   ]
 }
